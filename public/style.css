@@ -39,6 +39,22 @@ body{
 }
 
 
+.neveDia{
+    background-image: url("assets/dia/dia neve.png");
+}
+
+.neveNoite{
+    background-image: url("assets/noite/noite neve.png");
+}
+
+.tempestadeDia{
+    background-image: url("assets/dia/dia tempestade.png");
+}
+
+.tempestadeNoite{
+    background-image: url("assets/noite/noite Tempestade.png");
+}
+
 .container{
     display: flex;
     flex-direction: column;
@@ -50,11 +66,13 @@ body{
 
 .wrapper{
     --sprite-height: clamp(104px, min(30vw, 28vh), 184px);
-    --ground-offset: clamp(.5rem, 3vh, 2rem);
+    --character-height: calc(var(--sprite-height) * .98);
+    --character-bottom: calc(clamp(.5rem, 3vh, 2rem) + clamp(4px, 1vh, 10px) - 2px);
     display: flex;
-    flex: 1;
+    flex: 1 0 auto;
     justify-content: center;
     align-items: flex-start;
+    padding-bottom: calc(var(--character-height) + var(--character-bottom) + .75rem);
     color:#fdfdfd;
     position: relative;
     overflow: hidden;
@@ -68,7 +86,6 @@ body{
 
 .img-menino,
 .img-meninoCapaVerde{
-    --character-height: calc(var(--sprite-height) * .98);
     --frame-width: calc(var(--character-height) * .75);
     --stop-left: calc(42% - var(--frame-width) / 2);
     --sprite-image: url("assets/menino/menino andando capa verde.png");
@@ -81,7 +98,7 @@ body{
     background-position: 0 0, center bottom;
     filter: brightness(.96) saturate(.92);
     position: absolute;
-    bottom: calc(var(--ground-offset) + clamp(4px, 1vh, 10px) - 2px);
+    bottom: var(--character-bottom);
     left:100%;
     z-index: 1;
     pointer-events: none;
@@ -106,6 +123,10 @@ body{
 
 .meninoFrio{
     --sprite-image: url("assets/menino/menino andando frio.png");
+}
+
+.meninoNeve{
+    --sprite-image: url("assets/menino/menino andando neve.png");
 }
 
 .meninoCaminhando,
@@ -252,12 +273,6 @@ body{
 
 .menino{
     overflow: hidden;
-}
-
-@media (max-width: 48rem), (max-height: 32rem) {
-    .wrapper{
-        padding-bottom: calc(var(--sprite-height) + var(--ground-offset) + .75rem);
-    }
 }
 
 @media (max-width: 48rem) {

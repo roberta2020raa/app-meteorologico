@@ -1,7 +1,11 @@
 export async function consultarOpenWeather(cidade) {
-    const apiKey = process.env.OPENWEATHER_API_KEY
-
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(cidade)}&appid=${apiKey}&units=metric&lang=pt_br`
+    const url = new URL("https://api.openweathermap.org/data/2.5/weather");
+    url.search = new URLSearchParams({
+        q: cidade,
+        appid: process.env.OPENWEATHER_API_KEY.trim(),
+        units: "metric",
+        lang: "pt_br"
+    });
     const resposta = await fetch(url);
 
     if(resposta.ok === false){

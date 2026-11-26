@@ -30,7 +30,10 @@ const weatherIcons = new Map([
     ["Ensolarado", ["icon-sun", "icon-sun"]],
     ["Noite", ["icon-moon", "icon-moon"]],
     ["Nublado", ["icon-cloud", "icon-cloud-night"]],
-    ["Chuva", ["icon-rain", "icon-rain-night"]]
+    ["Chuva", ["icon-rain", "icon-rain-night"]],
+    ["Tempestade", ["icon-rain", "icon-rain-night"]],
+    ["Garoa", ["icon-rain", "icon-rain-night"]],
+    ["Névoa", ["icon-cloud", "icon-cloud-night"]]
 ]);
 
 

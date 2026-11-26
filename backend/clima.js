@@ -41,7 +41,11 @@ export async function clima(req, res) {
             res.status(404).json({ erro: "Cidade não encontrada" });
             return;
         }
-        console.error(error);
+        if (error.status === 401 || error.status === 403) {
+            console.error(`A OpenWeather rejeitou a autenticação (HTTP ${error.status}). Verifique OPENWEATHER_API_KEY.`);
+        } else {
+            console.error("Falha ao consultar a OpenWeather.");
+        }
         res.status(502).json({erro:"Não foi possível consultar o clima"});
 
         return

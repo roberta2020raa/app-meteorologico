@@ -10,8 +10,20 @@ export function interpretarClima(dadosClima) {
     if (condicaoClima === "Rain") {
         condicaoTraduzida = "Chuva"
     }
+    if (condicaoClima === "Thunderstorm") {
+        condicaoTraduzida = "Tempestade";
+    }
+    if (condicaoClima === "Drizzle") {
+        condicaoTraduzida = "Garoa";
+    }
+    if (condicaoClima === "Mist") {
+        condicaoTraduzida = "Névoa";
+    }
     if (condicaoClima === "Clouds") {
         condicaoTraduzida = "Nublado"
+    }
+    if (condicaoClima === "Snow") {
+        condicaoTraduzida = "Neve"
     }
     if (condicaoClima === "Clear" && ehDia) {
         condicaoTraduzida = "Ensolarado"
@@ -19,5 +31,6 @@ export function interpretarClima(dadosClima) {
     if (condicaoClima === "Clear" && ehNoite) {
         condicaoTraduzida = "Noite"
     }
+    
     return{condicaoTraduzida,ehDia};
 }

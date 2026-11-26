@@ -16,14 +16,14 @@ O App Tempo consulta o clima atual de uma cidade e apresenta os dados em uma int
 | Interface | HTML, CSS e JavaScript com módulos ES. Usa Font Awesome 7.3.0 e a fonte Ubuntu. |
 | API | Node.js, Express 5.2.1 e CORS 2.8.6. |
 | Dados meteorológicos | API Current Weather Data da OpenWeather, com unidades métricas e descrição em português do Brasil. |
-| Desenvolvimento | npm e Nodemon 3.1.14. O pacote dotenv 17.4.2 está no manifesto, e o servidor carrega o `.env` com a API nativa do Node.js. |
+| Desenvolvimento | npm, Nodemon 3.1.14 e Live Server 1.2.2. O servidor carrega o `.env` com a API nativa do Node.js. |
 
 As versões das dependências npm acima são as registradas no `package-lock.json`.
 
 ## Pré-requisitos
 
 - Git, Node.js 20.12 ou superior e npm. Prefira uma versão LTS suportada. O mínimo decorre do uso de [`process.loadEnvFile()`](https://nodejs.org/download/release/v20.17.0/docs/api/process.html#processloadenvfilepath).
-- Navegador moderno e um servidor estático local. O passo a passo usa o VS Code com a extensão Live Server.
+- Navegador moderno. O Live Server é instalado com as dependências de desenvolvimento do projeto.
 - Acesso à internet e uma [chave da OpenWeather](https://home.openweathermap.org/api_keys) habilitada para consultar o clima atual.
 
 ## Instalação e execução
@@ -36,7 +36,7 @@ cd app-meteorologico
 npm ci
 ```
 
-Crie um arquivo chamado `.env` na raiz do projeto, ao lado de `package.json`, e adicione esta linha:
+Copie `.env.example` para `.env` na raiz do projeto, ao lado de `package.json`, e preencha a variável:
 
 ```dotenv
 OPENWEATHER_API_KEY=sua_chave_aqui
@@ -52,7 +52,15 @@ npm start
 
 Para reiniciar a API automaticamente durante a edição, use `npm run dev`.
 
-Com a API rodando em `http://localhost:3000`, abra a pasta do projeto no VS Code. Clique com o botão direito em `index.html`, escolha **Open with Live Server** e acesse [http://127.0.0.1:5500/](http://127.0.0.1:5500/). Use esse endereço exato, pois é a origem permitida pelo CORS da API.
+Com a API rodando em `http://localhost:3000`, abra outro terminal na raiz do projeto e inicie o Live Server.
+
+```bash
+npm run start:frontend
+```
+
+No PowerShell, use `npm.cmd ci`, `npm.cmd start` e `npm.cmd run start:frontend` se a política local bloquear o script `npm.ps1`.
+
+Abra [http://127.0.0.1:5500/](http://127.0.0.1:5500/). O Live Server serve somente `public/` e escuta em `127.0.0.1`, a origem permitida pelo CORS. Use o comando do projeto para garantir a escuta local. O botão **Go Live** da extensão do VS Code pode escutar em todas as interfaces.
 
 ## Exemplos de uso
 
@@ -95,35 +103,42 @@ Exemplo ilustrativo de resposta `200 OK`. Os valores variam a cada consulta.
 
 ```text
 app-meteorologico/
-├── assets/
-│   ├── dia/                    # Cenários diurnos
-│   ├── noite/                  # Cenários noturnos
-│   └── menino/                 # Imagens do personagem
+├── public/                     # Raiz HTTP do Live Server
+│   ├── index.html
+│   ├── style.css
+│   ├── index.js
+│   ├── api.js
+│   ├── visual.js
+│   └── assets/
+│       ├── dia/
+│       ├── noite/
+│       └── menino/
 ├── backend/
 │   ├── server.js               # Inicialização do Express e configuração de CORS
 │   ├── clima.js                # Validação e resposta da rota /clima
 │   └── services/
 │       ├── interpretarClimaService.js
 │       └── openWeatherService.js
-├── api.js                      # Consulta do navegador à API local
-├── index.html                  # Página do aplicativo
-├── index.js                    # Busca e atualização da interface
-├── style.css                   # Estilos, cenários e animações
-├── visual.js                   # Seleção de cenários e roupas
+├── scripts/
+│   └── serve-frontend.js       # Configuração de escuta do Live Server
+├── .vscode/
+│   └── settings.json
+├── .env                        # Credencial local, ignorada pelo Git
+├── .env.example
 ├── package.json
 └── package-lock.json
 ```
 
 ## Capturas de tela
 
-O repositório ainda não inclui capturas da interface. Os [cenários diurnos](assets/dia/) e [noturnos](assets/noite/) mostram as ilustrações usadas no aplicativo.
+O repositório ainda não inclui capturas da interface. Os [cenários diurnos](public/assets/dia/) e [noturnos](public/assets/noite/) mostram as ilustrações usadas no aplicativo.
 
 ## Solução de problemas
 
 | Sintoma | O que verificar |
 | --- | --- |
 | `process.loadEnvFile is not a function` | Confira a versão com `node --version`. Use Node.js 20.12 ou superior dentro de uma linha suportada. |
-| `ENOENT` ao iniciar a API | Confira se o `.env` existe na raiz e execute `npm start` a partir dessa pasta. |
+| `Defina OPENWEATHER_API_KEY` ao iniciar a API | Preencha a chave no `.env` da raiz ou no ambiente do processo. |
 | `EADDRINUSE` | A porta `3000` está ocupada. Encerre o processo que a utiliza e inicie a API novamente. |
 | O terminal consulta a API, mas o navegador acusa CORS | Abra a interface em `http://127.0.0.1:5500`. `localhost:5500` e outras portas são origens diferentes. |
 | Conexão recusada ou falha ao buscar no navegador | Confira se a API está em execução na porta `3000` e repita a consulta com o exemplo de curl. |
