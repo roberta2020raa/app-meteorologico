@@ -16,51 +16,91 @@ O App Tempo consulta o clima atual de uma cidade e apresenta os dados em uma int
 | Interface | HTML, CSS e JavaScript com módulos ES. Usa Font Awesome 7.3.0 e a fonte Ubuntu. |
 | API | Node.js, Express 5.2.1 e CORS 2.8.6. |
 | Dados meteorológicos | API Current Weather Data da OpenWeather, com unidades métricas e descrição em português do Brasil. |
-| Desenvolvimento | npm, Nodemon 3.1.14 e Live Server 1.2.2. O servidor carrega o `.env` com a API nativa do Node.js. |
+| Desenvolvimento | npm, modo `node --watch` e servidor estático local em Express. O servidor carrega o `.env` com a API nativa do Node.js. |
 
 As versões das dependências npm acima são as registradas no `package-lock.json`.
 
 ## Pré-requisitos
 
 - Git, Node.js 20.12 ou superior e npm. Prefira uma versão LTS suportada. O mínimo decorre do uso de [`process.loadEnvFile()`](https://nodejs.org/download/release/v20.17.0/docs/api/process.html#processloadenvfilepath).
-- Navegador moderno. O Live Server é instalado com as dependências de desenvolvimento do projeto.
+- Navegador moderno.
 - Acesso à internet e uma [chave da OpenWeather](https://home.openweathermap.org/api_keys) habilitada para consultar o clima atual.
 
 ## Instalação e execução
 
-Clone o repositório e instale as dependências a partir do arquivo de lock.
+### Instalar e configurar
 
-```bash
-git clone https://github.com/roberta2020raa/app-meteorologico.git
-cd app-meteorologico
-npm ci
+Execute na raiz do projeto em PowerShell. Se já tiver um `.env`, mantenha-o e confira as variáveis abaixo.
+
+```powershell
+npm.cmd ci
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
 ```
 
-Copie `.env.example` para `.env` na raiz do projeto, ao lado de `package.json`, e preencha a variável:
+No `.env` da raiz, substitua `sua_chave_aqui` pela chave habilitada no [painel da OpenWeather](https://home.openweathermap.org/api_keys).
 
 ```dotenv
 OPENWEATHER_API_KEY=sua_chave_aqui
+ALLOWED_ORIGINS=http://127.0.0.1:5500
+# PORT=3001
 ```
 
-Substitua `sua_chave_aqui` pela sua chave da OpenWeather apenas no arquivo `.env`. O Git ignora esse arquivo.
+`ALLOWED_ORIGINS` recebe as origens do **Front-End**, separadas por vírgulas. Uma origem contém protocolo HTTP ou HTTPS, hostname e porta quando aplicável. Use o formato exibido pelo navegador, sem caminho, barra final, parâmetros ou fragmento. Exemplo com duas origens: `http://127.0.0.1:5500,https://app.example.com`. O `.env` é ignorado pelo Git. `PORT` é opcional. Quando ausente, a API usa `3000`. Se informada, deve ser um inteiro de 1 a 65535.
 
-Inicie a API a partir da raiz do projeto.
+### Iniciar na porta padrão
 
-```bash
-npm start
+Mantenha `PORT` comentada no `.env`. Em um terminal PowerShell na raiz, execute:
+
+```powershell
+Remove-Item Env:PORT -ErrorAction SilentlyContinue
+npm.cmd start
 ```
 
-Para reiniciar a API automaticamente durante a edição, use `npm run dev`.
+Em outro terminal na raiz, execute:
 
-Com a API rodando em `http://localhost:3000`, abra outro terminal na raiz do projeto e inicie o Live Server.
-
-```bash
-npm run start:frontend
+```powershell
+npm.cmd run start:frontend
 ```
 
-No PowerShell, use `npm.cmd ci`, `npm.cmd start` e `npm.cmd run start:frontend` se a política local bloquear o script `npm.ps1`.
+Abra [http://127.0.0.1:5500/](http://127.0.0.1:5500/) e busque uma cidade. O navegador usa o valor público abaixo, já presente em `public/index.html` antes do módulo da aplicação:
 
-Abra [http://127.0.0.1:5500/](http://127.0.0.1:5500/). O Live Server serve somente `public/` e escuta em `127.0.0.1`, a origem permitida pelo CORS. Use o comando do projeto para garantir a escuta local. O botão **Go Live** da extensão do VS Code pode escutar em todas as interfaces.
+```html
+<meta name="api-base-url" content="http://127.0.0.1:3000" />
+```
+
+A tag informa o endereço do **Back-End**, enquanto `ALLOWED_ORIGINS` recebe o endereço do **Front-End**. Para reiniciar o Back-End automaticamente durante a edição, use `npm.cmd run dev` em lugar de `npm.cmd start`.
+
+### Testar em uma porta alternativa
+
+Encerre sua instância anterior da API com Ctrl+C. No terminal do Back-End, defina a porta para o processo iniciado a seguir:
+
+```powershell
+$env:PORT = '3001'
+npm.cmd start
+```
+
+Altere o `content` da tag `api-base-url` para `http://127.0.0.1:3001` e recarregue a página na porta `5500`. A origem permitida continua sendo `http://127.0.0.1:5500`. Ao voltar ao padrão, restaure a tag, comente `PORT` no `.env` e use os comandos da porta padrão.
+
+A URL da API aceita uma origem HTTP ou HTTPS, com ou sem barra final. Um valor explícito vazio ou inválido interrompe a consulta e a interface exibe a mensagem de erro. Se a tag estiver ausente, a consulta usa `/clima` na própria origem da página. Esse fallback serve para uma publicação em que página e API compartilham a origem. Os dois servidores locais atuais usam origens distintas e exigem a tag.
+
+### Configurar HostGator e Render
+
+Os domínios abaixo são ilustrativos. Substitua-os pelos endereços efetivos ao preparar a publicação.
+
+- Na HostGator, publique todos os arquivos de `public/`. Em `index.html`, defina o `content` de `api-base-url` como a origem HTTPS pública do Back-End no Render, por exemplo `https://api.example.com`.
+- No Render, use `npm start` e configure `OPENWEATHER_API_KEY` e `ALLOWED_ORIGINS` no ambiente do serviço. Em `ALLOWED_ORIGINS`, informe a origem HTTPS do Front-End, como `https://app.example.com`. O servidor lê a variável `PORT` fornecida pela plataforma e escuta em `0.0.0.0`.
+- Mantenha a chave e o `.env` fora dos arquivos publicados. A origem da API é o único valor de configuração que a página precisa expor.
+
+### Tratamento de erros
+
+A interface apresenta mensagens diferentes para campo vazio, cidade inexistente e falha de consulta. O último resultado válido permanece no painel. Se a busca falhar, confira se a API está em execução, se a página foi aberta pela origem permitida e se a chave está ativa. Após editar o `.env`, reinicie a API para carregar a configuração.
+
+### Limite de consultas
+
+`GET /clima` aceita até 10 requisições por IP em uma janela de 60 segundos iniciada na primeira requisição. O limite permite buscas consecutivas e reduz chamadas repetidas à OpenWeather. Depois de 10 requisições na mesma janela, a API responde com `429`, corpo JSON com o campo `erro` e `Retry-After` em segundos. A requisição bloqueada não chega à OpenWeather. O contador fica em memória por processo e reinicia com ele.
+
+Localmente, o Express identifica o cliente pelo IP da conexão (`req.ip` com a configuração padrão de `trust proxy`). Em uma implantação de teste no Render, confirme a cadeia de proxies e como ela trata cabeçalhos encaminhados antes de configurar a confiança no Express. Depois, valide com duas redes de origem distintas e confirme que cada uma recebe sua própria cota e que valores encaminhados pelo cliente não determinam a identidade. Até essa homologação, a API pode contar clientes encaminhados pelo mesmo proxy em uma única cota.
 
 ## Exemplos de uso
 
@@ -103,7 +143,7 @@ Exemplo ilustrativo de resposta `200 OK`. Os valores variam a cada consulta.
 
 ```text
 app-meteorologico/
-├── public/                     # Raiz HTTP do Live Server
+├── public/                     # Raiz HTTP do servidor estático
 │   ├── index.html
 │   ├── style.css
 │   ├── index.js
@@ -120,7 +160,7 @@ app-meteorologico/
 │       ├── interpretarClimaService.js
 │       └── openWeatherService.js
 ├── scripts/
-│   └── serve-frontend.js       # Configuração de escuta do Live Server
+│   └── serve-frontend.js       # Servidor estático local em Express
 ├── .vscode/
 │   └── settings.json
 ├── .env                        # Credencial local, ignorada pelo Git
@@ -154,4 +194,4 @@ O repositório ainda não inclui capturas da interface. Os [cenários diurnos](p
 
 ## Licença
 
-O `package.json` declara MIT. O repositório ainda não inclui um arquivo `LICENSE` com o texto da licença. Antes de reutilizar ou redistribuir o código, confirme os termos aplicáveis com a responsável pelo projeto.
+O projeto é distribuído sob a [licença MIT](LICENSE).

@@ -1,4 +1,4 @@
-import {consultarOpenWeather} from "./services/openWeatherService.js"
+import { consultarOpenWeather, OpenWeatherTimeoutError } from "./services/openWeatherService.js";
 import { interpretarClima } from "./services/interpretarClimaService.js";
 
 export async function clima(req, res) {
@@ -37,6 +37,11 @@ export async function clima(req, res) {
         return
 
     } catch (error) {
+        if (error instanceof OpenWeatherTimeoutError) {
+            console.error("A OpenWeather excedeu o prazo da consulta.");
+            res.status(504).json({ erro: "Não foi possível consultar o clima" });
+            return;
+        }
         if (error.status === 404) {
             res.status(404).json({ erro: "Cidade não encontrada" });
             return;
