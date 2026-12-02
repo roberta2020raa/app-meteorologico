@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+.git/
+.gitignore
+.vscode/
+scripts/
+public/
+test/
+npm-debug.log*

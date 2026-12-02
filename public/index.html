@@ -3,9 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Consulte o clima em tempo real e explore cenários e personagens que se adaptam às condições meteorológicas." />
+    <meta
+      name="description"
+      content="Consulte o clima em tempo real e explore cenários e personagens que se adaptam às condições meteorológicas."
+    />
     <meta property="og:title" content="App Meteorológico — O clima ganha vida" />
-    <meta property="og:description" content="Consulte o clima em tempo real e explore cenários e personagens que se adaptam às condições meteorológicas." />
+    <meta
+      property="og:description"
+      content="Consulte o clima em tempo real e explore cenários e personagens que se adaptam às condições meteorológicas."
+    />
     <meta property="og:type" content="website" />
     <!-- Deploy: preencher og:url com a URL canônica HTTPS e usar a URL absoluta HTTPS da imagem em og:image e twitter:image. -->
     <meta property="og:url" content="" />
@@ -13,14 +19,23 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="Painel do App Meteorológico mostra neve e 0 °C em Novosibirsk, com um personagem à beira de um lago sob a lua." />
+    <meta
+      property="og:image:alt"
+      content="Painel do App Meteorológico mostra neve e 0 °C em Novosibirsk, com um personagem à beira de um lago sob a lua."
+    />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="App Meteorológico" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="App Meteorológico — O clima ganha vida" />
-    <meta name="twitter:description" content="Consulte o clima em tempo real e explore cenários e personagens que se adaptam às condições meteorológicas." />
+    <meta
+      name="twitter:description"
+      content="Consulte o clima em tempo real e explore cenários e personagens que se adaptam às condições meteorológicas."
+    />
     <meta name="twitter:image" content="assets/og-image.png" />
-    <meta name="twitter:image:alt" content="Painel do App Meteorológico mostra neve e 0 °C em Novosibirsk, com um personagem à beira de um lago sob a lua." />
+    <meta
+      name="twitter:image:alt"
+      content="Painel do App Meteorológico mostra neve e 0 °C em Novosibirsk, com um personagem à beira de um lago sob a lua."
+    />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link
       rel="stylesheet"
@@ -51,14 +66,29 @@
           <div class="location">
             <i class="fa-solid fa-location-dot" id="location_icon"></i>
             <h2 id="city">Digite a cidade</h2>
-            <svg class="condition-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <svg
+              class="condition-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
               <defs>
                 <g id="icon-sun">
                   <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                  <path
+                    d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+                  />
                 </g>
                 <path id="icon-moon" d="M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z" />
-                <path id="icon-cloud" d="M6 16a3 3 0 0 1-.3-6 5 5 0 0 1 9.5-.9A3.5 3.5 0 1 1 17 16Z" />
+                <path
+                  id="icon-cloud"
+                  d="M6 16a3 3 0 0 1-.3-6 5 5 0 0 1 9.5-.9A3.5 3.5 0 1 1 17 16Z"
+                />
                 <g id="icon-cloud-night">
                   <path d="M20 4a5 5 0 0 0-4 5M22 9a5 5 0 0 1-2-5" />
                   <use href="#icon-cloud" transform="translate(0 2)" />
@@ -93,14 +123,29 @@
               <span id="maximum-temperature"></span>
             </p>
             <p class="weather-detail">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+                focusable="false"
+              >
                 <path d="M10 4C8 7 4 11 4 15a6 6 0 0 0 12 0c0-4-4-8-6-11Z" />
                 <path d="M17 3c2 3 4 5 4 7a3 3 0 0 1-3 3" />
               </svg>
               <span id="humidity">Umidade: --%</span>
             </p>
             <p class="weather-detail" id="local-time-row" hidden>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                aria-hidden="true"
+                focusable="false"
+              >
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v5l3 2" />
               </svg>
