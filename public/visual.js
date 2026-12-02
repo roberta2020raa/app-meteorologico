@@ -1,6 +1,8 @@
+const condicoesDeNuvens = ["Poucas nuvens", "Nublado", "Muito nublado"];
+
 const roupasPorCondicao = new Map([
     ["Ensolarado", "meninoAmarelo"],
-    ["Nublado", "meninoVerde"],
+    ...condicoesDeNuvens.map(condicao => [condicao, "meninoVerde"]),
     ["Chuva", "meninoAzul"],
     ["Tempestade", "meninoAzul"],
     ["Garoa", "meninoAzul"],
@@ -10,31 +12,34 @@ const roupasPorCondicao = new Map([
     
 ]);
 
+const cenariosPorCondicao = new Map([
+    ["Ensolarado", ["ceu-limpo-dia", "ceu-limpo-dia"]],
+    ["Noite", ["ceu-limpo-noite", "ceu-limpo-noite"]],
+    ["Poucas nuvens", ["poucas-nuvens-dia", "poucas-nuvens-noite"]],
+    ["Nublado", ["nublado-dia", "nublado-noite"]],
+    ["Muito nublado", ["muito-nublado-dia", "muito-nublado-noite"]],
+    ["Chuva", ["chuva-dia", "chuva-noite"]],
+    ["Garoa", ["garoa-dia", "garoa-noite"]],
+    ["Tempestade", ["tempestade-dia", "tempestade-noite"]],
+    ["Névoa", ["nevoa-dia", "nevoa-noite"]],
+    ["Neve", ["neve-dia", "neve-noite"]]
+]);
+
+const classesDeCenario = new Set([...cenariosPorCondicao.values()].flat());
+
 function aplicarCenario(condicao, body, wrapper, ehDia) {
-    body.classList.remove(
-        "ensolarado", "nublado", "tempestade", "noite", "chuvaNoite", "noiteNublado",
-        "neveDia", "neveNoite", "tempestadeDia", "tempestadeNoite"
-    );
+    body.classList.remove(...classesDeCenario);
+    wrapper.style.color = condicao === "Ensolarado" ? "black" : "";
+
+    const cenarios = cenariosPorCondicao.get(condicao);
+    if (!cenarios) return;
 
     if (condicao === "Ensolarado") {
-        body.classList.add("ensolarado");
-        wrapper.style.color = "black";
+        body.classList.add(cenarios[0]);
     } else if (condicao === "Noite") {
-        body.classList.add("noite");
+        body.classList.add(cenarios[1]);
     } else if (ehDia === true || ehDia === false) {
-        if (condicao === "Nublado" || condicao === "Névoa") {
-            body.classList.add(ehDia ? "nublado" : "noiteNublado");
-            wrapper.style.color = "#fdfdfd";
-        } else if (condicao === "Chuva" || condicao === "Garoa") {
-            body.classList.add(ehDia ? "tempestade" : "chuvaNoite");
-            wrapper.style.color = "#fdfdfd";
-        } else if (condicao === "Tempestade") {
-            body.classList.add(ehDia ? "tempestadeDia" : "tempestadeNoite");
-            wrapper.style.color = "#fdfdfd";
-        } else if (condicao === "Neve") {
-            body.classList.add(ehDia ? "neveDia" : "neveNoite");
-            wrapper.style.color = "#fdfdfd";
-        }
+        body.classList.add(cenarios[ehDia ? 0 : 1]);
     }
 }
 
@@ -42,8 +47,20 @@ export function aplicarVisual(condicao, body, menino, wrapper, ehDia, temperatur
     aplicarCenario(condicao, body, wrapper, ehDia);
     menino.classList.remove(...roupasPorCondicao.values(), "meninoFrio");
 
-    const roupa = condicao !== "Neve" && Number.isFinite(temperatura) && temperatura < 15
-        ? "meninoFrio"
-        : roupasPorCondicao.get(condicao);
+    let roupa = roupasPorCondicao.get(condicao);
+    const temPrecipitacao = roupa === "meninoNeve" || roupa === "meninoAzul";
+    if (Number.isFinite(temperatura) && temperatura <= -10) {
+        roupa = "meninoNeve";
+    } else if (!temPrecipitacao && Number.isFinite(temperatura)) {
+        if (temperatura < 15) {
+            roupa = "meninoFrio";
+        } else if (ehDia === true && condicao === "Poucas nuvens") {
+            roupa = "meninoAmarelo";
+        } else if (ehDia === false && condicao === "Muito nublado") {
+            roupa = "meninoVerde";
+        } else if (ehDia === false) {
+            roupa = "meninoVermelho";
+        }
+    }
     if (roupa) menino.classList.add(roupa);
 }

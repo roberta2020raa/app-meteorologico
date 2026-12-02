@@ -8,7 +8,7 @@ export async function clima(req, res) {
         return;
     }
 
-    const cidadeNormalizada = cidade.trim();
+    const cidadeNormalizada = cidade.trim().replace(/\s+/g, " ");
     console.log(cidadeNormalizada);
     if (!cidadeNormalizada) {
         res.status(400).json({

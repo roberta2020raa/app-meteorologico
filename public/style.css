@@ -8,7 +8,7 @@
 body{
 
     font-family:"Ubuntu", sans-serif;
-    background-image:url("assets/dia/dia ensolarado.png");
+    background-image:url("assets/dia/ceu-limpo-dia.png");
     background-size: cover;
     background-position: center bottom;
     background-repeat: no-repeat;
@@ -16,43 +16,76 @@ body{
     width: 100%;
     min-height: 100vh;
 }
-.ensolarado{
-    background-image:url("assets/dia/dia ensolarado.png");
-
+.ceu-limpo-dia{
+    background-image: url("assets/dia/ceu-limpo-dia.png");
 }
 
-.nublado{
-    background-image:url("assets/dia/dia nublado.png") ;
+.ceu-limpo-noite{
+    background-image: url("assets/noite/ceu-limpo-noite.png");
 }
 
-.tempestade{
-    background-image:url("assets/dia/dia com chuva.png");
-}
-.noite{
-    background-image: url("assets/noite/noite clara.png");
-}
-.chuvaNoite{
-    background-image: url("assets/noite/noite com chuva2.png");
-}
-.noiteNublado{
-    background-image: url("assets/noite/noite nublado.png");
+.poucas-nuvens-dia{
+    background-image: url("assets/dia/poucas-nuvens-dia.png");
 }
 
-
-.neveDia{
-    background-image: url("assets/dia/dia neve.png");
+.poucas-nuvens-noite{
+    background-image: url("assets/noite/poucas-nuvens-noite.png");
 }
 
-.neveNoite{
-    background-image: url("assets/noite/noite neve.png");
+.nublado-dia{
+    background-image: url("assets/dia/nublado-dia.png");
 }
 
-.tempestadeDia{
-    background-image: url("assets/dia/dia tempestade.png");
+.nublado-noite{
+    background-image: url("assets/noite/nublado-noite.png");
 }
 
-.tempestadeNoite{
-    background-image: url("assets/noite/noite Tempestade.png");
+.muito-nublado-dia{
+    background-image: url("assets/dia/muito-nublado-dia.png");
+}
+
+.muito-nublado-noite{
+    background-image: url("assets/noite/muito-nublado-noite.png");
+}
+
+.chuva-dia{
+    background-image: url("assets/dia/chuva-dia.png");
+}
+
+.chuva-noite{
+    background-image: url("assets/noite/chuva-noite.png");
+}
+
+.garoa-dia{
+    background-image: url("assets/dia/garoa-dia.png");
+}
+
+.garoa-noite{
+    background-image: url("assets/noite/garoa-noite.png");
+}
+
+.tempestade-dia{
+    background-image: url("assets/dia/tempestade-dia.png");
+}
+
+.tempestade-noite{
+    background-image: url("assets/noite/tempestade-noite.png");
+}
+
+.nevoa-dia{
+    background-image: url("assets/dia/nevoa-dia.png");
+}
+
+.nevoa-noite{
+    background-image: url("assets/noite/nevoa-noite.png");
+}
+
+.neve-dia{
+    background-image: url("assets/dia/neve-dia.png");
+}
+
+.neve-noite{
+    background-image: url("assets/noite/neve-noite.png");
 }
 
 .container{

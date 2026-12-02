@@ -3,6 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Consulte o clima em tempo real e explore cenários e personagens que se adaptam às condições meteorológicas." />
+    <meta property="og:title" content="App Meteorológico — O clima ganha vida" />
+    <meta property="og:description" content="Consulte o clima em tempo real e explore cenários e personagens que se adaptam às condições meteorológicas." />
+    <meta property="og:type" content="website" />
+    <!-- Deploy: preencher og:url com a URL canônica HTTPS e usar a URL absoluta HTTPS da imagem em og:image e twitter:image. -->
+    <meta property="og:url" content="" />
+    <meta property="og:image" content="assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Painel do App Meteorológico mostra neve e 0 °C em Novosibirsk, com um personagem à beira de um lago sob a lua." />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="App Meteorológico" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="App Meteorológico — O clima ganha vida" />
+    <meta name="twitter:description" content="Consulte o clima em tempo real e explore cenários e personagens que se adaptam às condições meteorológicas." />
+    <meta name="twitter:image" content="assets/og-image.png" />
+    <meta name="twitter:image:alt" content="Painel do App Meteorológico mostra neve e 0 °C em Novosibirsk, com um personagem à beira de um lago sob a lua." />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
@@ -51,6 +70,11 @@
                 <g id="icon-rain-night">
                   <use href="#icon-cloud-night" transform="translate(0 -1)" />
                   <use href="#icon-rain-drops" />
+                </g>
+                <g id="icon-snow">
+                  <path id="icon-snow-axis" d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3" />
+                  <use href="#icon-snow-axis" transform="rotate(60 12 12)" />
+                  <use href="#icon-snow-axis" transform="rotate(120 12 12)" />
                 </g>
               </defs>
               <use id="weather-icon" href="#icon-moon" />
