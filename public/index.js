@@ -1,12 +1,12 @@
-import { aplicarVisual } from "./visual.js";
-import { buscarClima } from "./api.js";
+import { aplicarVisual } from "./visual.js?v=1.0.1";
+import { buscarClima } from "./api.js?v=1.0.1";
 
 const menino = document.querySelector(".img-menino");
 
 const body =document.querySelector("body");
 const black = document.querySelector(".wrapper");
 const inputValue = document.querySelector("#cityValue");
-const buscar = document.querySelector("#buscar");
+const searchForm = document.querySelector(".input-btn");
 const searchError = document.querySelector("#search-error");
 let buscaAtual = 0;
 
@@ -48,7 +48,7 @@ const weatherIcons = new Map([
     }
 });
 
-buscar.addEventListener('click', async(e)=>{
+searchForm.addEventListener('submit', async(e)=>{
     e.preventDefault();
     const cidadeDigitada = inputValue.value.trim();
     const busca = ++buscaAtual;

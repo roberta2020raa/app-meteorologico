@@ -234,6 +234,10 @@ Os domínios abaixo são ilustrativos. Substitua-os pelos endereços efetivos ao
 - No Render, use `npm start` e configure `OPENWEATHER_API_KEY` e `ALLOWED_ORIGINS` no ambiente do serviço. Em `ALLOWED_ORIGINS`, informe a origem HTTPS do Front-End, como `https://app.example.com`. O servidor lê a variável `PORT` fornecida pela plataforma e escuta em `0.0.0.0`.
 - Mantenha a chave e o `.env` fora dos arquivos publicados. A origem da API é o único valor de configuração que a página precisa expor.
 
+### Revisão dos recursos estáticos
+
+Antes de republicar mudanças no CSS ou JavaScript do front-end, escolha um novo identificador de revisão. Atualize o parâmetro `v` nas referências ao CSS e ao módulo principal em `public/index.html` e nos imports locais em `public/index.js`. Use o mesmo valor nas quatro URLs e publique os arquivos de `public/` juntos. A revisão atual é `1.0.1` e pode ser atualizada independentemente da versão do `package.json`.
+
 ### Tratamento de erros
 
 A interface apresenta mensagens diferentes para campo vazio, cidade inexistente e falha de consulta. O último resultado válido permanece no painel. Se a busca falhar, confira se a API está em execução, se a página foi aberta pela origem permitida e se a chave está ativa. Após editar o `.env`, reinicie a API para carregar a configuração.

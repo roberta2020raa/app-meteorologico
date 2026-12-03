@@ -309,6 +309,12 @@ body{
 }
 
 @media (max-width: 48rem) {
+    body,
+    .container{
+        min-height: 100svh;
+        min-height: 100dvh;
+    }
+
     .container{
         padding-inline: clamp(1rem, 5vw, 1.5rem);
     }
@@ -342,6 +348,10 @@ body{
 
     .input-btn{
         gap: .5rem;
+    }
+
+    .input-btn input{
+        font-size: 16px;
     }
 
     .input-btn input,

@@ -50,9 +50,9 @@
       href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
-    <meta name="api-base-url" content="http://127.0.0.1:3000" />
-    <script type="module" src="index.js"></script>
+    <link rel="stylesheet" href="style.css?v=1.0.1" />
+    <meta name="api-base-url" content="https://app-meteorologico-api.onrender.com" />
+    <script type="module" src="index.js?v=1.0.1"></script>
     <title>App Tempo</title>
   </head>
   <body>
@@ -154,12 +154,12 @@
           </div>
 
           <div>
-            <div class="input-btn">
-              <input id="cityValue" type="text" placeholder="Digite a cidade" />
-              <button id="buscar">
-                <i class="fa-solid fa-magnifying-glass"></i>
+            <form class="input-btn">
+              <input id="cityValue" type="text" placeholder="Digite a cidade" aria-label="Cidade" enterkeyhint="search" />
+              <button id="buscar" type="submit" aria-label="Buscar clima">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
               </button>
-            </div>
+            </form>
             <p id="search-error" aria-live="polite" aria-atomic="true"></p>
           </div>
         </div>
